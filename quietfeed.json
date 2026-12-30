@@ -1,0 +1,19 @@
+{
+  "hide_shorts_channel": true,
+  "hide_shorts_history": true,
+  "hide_shorts_home": true,
+  "hide_shorts_live_streams": true,
+  "hide_shorts_notifications": true,
+  "hide_shorts_posts": true,
+  "hide_shorts_search": true,
+  "hide_shorts_subscriptions": true,
+  "hide_shorts_video_description": true,
+  "hide_shorts_button": true,
+  "hide_community_posts_home": true,
+  "hide_community_posts_subscriptions": true,
+  "hide_community_posts_channel": true,
+  "hide_posts_menu": true,
+  "disable_shorts_resuming_on_startup": true,
+  "shorts_player_type": "regular_player",
+  "microg_remote_auth": false
+}

@@ -1,0 +1,18 @@
+{
+  "editor.jar": {
+    "url": "https://github.com/REAndroid/APKEditor/releases/download/V1.4.9/APKEditor-1.4.9.jar",
+    "sha256": "a9cd40df818845456be6d696de6110c89edf4b0a0580cb83438ed6b25a366e67"
+  },
+  "morcli.jar": {
+    "url": "https://github.com/MorpheApp/morphe-desktop/releases/download/v2.9.0/morphe-desktop-2.9.0-all.jar",
+    "sha256": "3da858a137836cf0c98499183320d8689a4df90c7fc62e560156ff6c9d4b54bd"
+  },
+  "dev7.mpp": {
+    "url": "https://github.com/MorpheApp/morphe-patches/releases/download/v2.9.0-dev.7/patches-2.9.0-dev.7.mpp",
+    "sha256": "017317ec10dcf0ad6c50036b1930779ec7d326c79899b508aad64a5f1fb21952"
+  },
+  "micro802.apk": {
+    "url": "https://github.com/MorpheApp/morphe-microg/releases/download/8.0.2/microg-8.0.2-icon-arm64-v8a.apk",
+    "sha256": "e775b6ad0129e1ab2f64f2e2a87abb60edc99968a4b550d59ddbd236afff5cad"
+  }
+}

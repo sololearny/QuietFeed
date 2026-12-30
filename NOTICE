@@ -1,0 +1,13 @@
+QuietFeed
+Local build scripts and preset for Android video feeds.
+
+experimental/microg-8.0.2.patch includes portions of microG Services
+Copyright 2021, 2023 microG Project Team and contributors, Apache License 2.0.
+The patch adds a service policy and changes the default trust preference.
+https://github.com/MorpheApp/morphe-microg/tree/8.0.2
+
+The external applications and tools have their own licenses. This repository
+does not include YouTube, Morphe MicroG, Morphe Desktop, Morphe Patches,
+APKEditor, Android SDK binaries or any signing material.
+
+See experimental/Apache-2.0.txt for the license of the microG source excerpts.

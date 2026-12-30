@@ -1,0 +1,54 @@
+--- a/play-services-core/src/main/java/org/microg/gms/auth/AuthManager.java
++++ b/play-services-core/src/main/java/org/microg/gms/auth/AuthManager.java
+@@ -218,7 +218,10 @@
+         return false;
+     }
+ 
++    // QuietFeed experimental changes. Only allow the local video client and
++    // an explicit set of service scopes. Do not log account or token values.
+     public String peekAuthToken() {
++        if (!YouTubePolicy.allows(packageName, service)) return null;
+         Log.d(TAG, "peekAuthToken: " + buildTokenKey());
+         return getAccountManager().peekAuthToken(getAccount(), buildTokenKey());
+     }
+@@ -357,6 +360,10 @@
+      */
+     @NonNull
+     public AuthResponse requestAuth(boolean legacy) throws IOException {
++        if (!YouTubePolicy.allows(packageName, service) || delegationType != 0
++                || !dynamicFields.isEmpty() || tokenRequestOptions != null) {
++            throw new IOException("Service request outside QuietFeed policy");
++        }
+         String key = accountName + "/" + buildTokenKey();
+         Object lock = REQUEST_LOCKS.get(key);
+         if (lock == null) {
+@@ -401,14 +408,13 @@
+                 .delegation(delegationType, delegateeUserId)
+                 .oauth2Foreground(oauth2Foreground)
+                 .oauth2Prompt(oauth2Prompt)
+-                .oauth2IncludeProfile(includeProfile)
+-                .oauth2IncludeEmail(includeEmail)
+-                .includeGrantedScopes(includeGrantedScopes)
++                .oauth2IncludeProfile("0")
++                .oauth2IncludeEmail("0")
++                .includeGrantedScopes("false")
+                 .itCaveatTypes(itCaveatTypes)
+                 .tokenRequestOptions(tokenRequestOptions)
+                 .systemPartition(isSystemApp())
+-                .hasPermission(!ignoreStoredPermission && isPermitted())
+-                .putDynamicFieldMap(dynamicFields);
++                .hasPermission(!ignoreStoredPermission && isPermitted());
+         if (isGmsApp) {
+             request.appIsGms();
+         }
+--- a/play-services-base/core/src/main/kotlin/org/microg/gms/settings/SettingsProvider.kt
++++ b/play-services-base/core/src/main/kotlin/org/microg/gms/settings/SettingsProvider.kt
+@@ -275,7 +275,7 @@
+ 
+     private fun queryAuth(p: Array<out String>): Cursor = MatrixCursor(p).addRow(p) { key ->
+         when (key) {
+-            Auth.TRUST_GOOGLE -> getSettingsBoolean(key, true)
++            Auth.TRUST_GOOGLE -> getSettingsBoolean(key, false) // QuietFeed: ask by default
+             Auth.VISIBLE -> getSettingsBoolean(key, false)
+             Auth.INCLUDE_ANDROID_ID -> getSettingsBoolean(key, true)
+             Auth.STRIP_DEVICE_NAME -> getSettingsBoolean(key, false)
