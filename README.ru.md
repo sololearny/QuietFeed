@@ -5,6 +5,10 @@
 
 # QuietFeed
 
+**[Скачать QuietFeed 1.0.0 для Android](https://github.com/sololearny/QuietFeed/raw/main/downloads/QuietFeed-1.0.0.apk)** · [Что нового](downloads/Release.md) · [SHA-256](downloads/SHA256SUMS)
+
+Android 9 и новее. Это помощник для импорта настроек. Он не содержит YouTube или MicroG и не запрашивает разрешений. После установки открой QuietFeed. В совместимом YouTube сохрани резервную копию настроек Morphe, выбери импорт из файла и в боковом меню открой **QuietFeed → quietfeed.json**. Сохрани изменения и перезапусти YouTube.
+
 Привычный интерфейс YouTube на Android без раздела Shorts и постов сообщества. Если открыть прямую ссылку на Shorts в изменённом приложении, ролик должен запуститься в обычном плеере.
 
 | Что у тебя установлено | Как начать |

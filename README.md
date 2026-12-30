@@ -5,6 +5,10 @@
 
 # QuietFeed
 
+**[Download QuietFeed 1.0.0 for Android](https://github.com/sololearny/QuietFeed/raw/main/downloads/QuietFeed-1.0.0.apk)** · [Release notes](downloads/Release.md) · [SHA-256](downloads/SHA256SUMS)
+
+Android 9+. The [setup app](android/) requests no permissions and contains neither YouTube nor MicroG. Open it once. In a compatible patched YouTube, back up your Morphe settings, choose Import from file and open **QuietFeed → quietfeed.json** in the sidebar. Save and restart YouTube.
+
 Keep the familiar Android YouTube interface and browse videos without Shorts shelves or community posts. Direct Shorts links open in the regular player when Android sends them to the patched app.
 
 | What you have | Where to start |

@@ -1,0 +1,26 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="io.github.sololearny.quietfeed" android:versionCode="1" android:versionName="1.0.0">
+    <uses-sdk android:minSdkVersion="28" android:targetSdkVersion="35"/>
+    <queries>
+        <package android:name="app.morphe.android.youtube"/>
+        <package android:name="app.morphe.manager"/>
+        <package android:name="app.morphe.android.gms"/>
+    </queries>
+    <application android:allowBackup="false" android:label="QuietFeed"
+        android:icon="@drawable/icon" android:theme="@android:style/Theme.Material.NoActionBar"
+        android:usesCleartextTraffic="false">
+        <activity android:name=".Setup" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <provider android:name=".PresetProvider" android:authorities="io.github.sololearny.quietfeed.documents"
+            android:exported="true" android:grantUriPermissions="true"
+            android:permission="android.permission.MANAGE_DOCUMENTS">
+            <intent-filter>
+                <action android:name="android.content.action.DOCUMENTS_PROVIDER"/>
+            </intent-filter>
+        </provider>
+    </application>
+</manifest>
