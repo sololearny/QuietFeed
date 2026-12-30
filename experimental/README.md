@@ -1,6 +1,6 @@
-# MicroG policy experiment
+# MicroG request policy
 
-**This is a source experiment. The default QuietFeed build ships unmodified Morphe MicroG 8.0.2.** Its signing certificate is checked. A local fork will have a different signature and may be reported as a conflicting installation.
+**The default QuietFeed build ships unmodified Morphe MicroG 8.0.2.** Its signing certificate is checked. A local fork will have a different signature and may be reported as a conflicting installation.
 
 The policy checks the caller name and every requested scope on two AuthManager paths. It allows the account ID and three YouTube scopes. Other services, mixed scope lists, extra request fields and delegation are refused on the guarded request path. It also changes the initial automatic trust setting to off for a fresh installation. Existing permissions may persist.
 
@@ -17,4 +17,4 @@ For source review in a disposable checkout, place `YouTubePolicy.java` alongside
 
 ## Limits
 
-Package names alone cannot prove caller identity. Android UID and signing certificate checks remain necessary. The guard does not cover initial login, every token path, native code, cached grants outside AuthManager or all Google network calls. It cannot change the permissions Google attaches to a master token. Some YouTube requests may require extra scopes, so even sign-in could break. No fork APK is provided, no trust checks are disabled and the experiment has not been tested with a Google account.
+Package names alone cannot prove caller identity. Android UID and signing certificate checks remain necessary. The guard does not cover initial login, every token path, native code, cached grants outside AuthManager or all Google network calls. It cannot change the permissions Google attaches to a master token. Some YouTube requests may require extra scopes, so even sign-in could break. This directory contains source changes only. The standard build keeps the publisher signature check.

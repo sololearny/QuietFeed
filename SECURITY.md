@@ -13,9 +13,15 @@ QuietFeed builds a modified Android app locally. It is independent of Google, Yo
 
 A hash identifies one release. It cannot prove a binary safe. Java tools and patch bundles execute with your local privileges. Use a disposable build environment without credentials. The builder does not upload APKs or use a signing server. Upstream tools can check for updates. You can disconnect networking after fetching tools.
 
-The default companion is upstream **Morphe MicroG 8.0.2**. It handles Google login and holds account credentials in token form. The video client's optional remote authentication setting defaults to off. This does **not** limit MicroG to YouTube. The [source policy experiment](experimental/) is excluded from normal builds. The entire dependency chain and native code have not been independently audited.
+## Google sign-in
 
-Try playback signed out. For testing, use a separate account. Keep two-step verification and Play Protect on. Do not grant MicroG permission to install packages. Review its Privacy settings before signing in. Turn off automatic trust and account visibility if compatible with your setup. Avoid sharing logs, which may contain account names.
+QuietFeed installs alongside YouTube under a different package name and signing key. The modified client uses **Morphe MicroG 8.0.2** to sign in and request service tokens. The feed filters work independently of account authentication.
+
+MicroG [saves an account token](https://github.com/MorpheApp/morphe-microg/blob/8.0.2/play-services-core/src/main/java/org/microg/gms/auth/login/LoginActivity.java#L557) and [uses it to request service tokens](https://github.com/MorpheApp/morphe-microg/blob/8.0.2/play-services-core/src/main/java/org/microg/gms/auth/AuthManager.java#L399-L400). The standard build has no YouTube-only restriction on those requests. Google decides which requests to grant. This does not imply access to all Google data.
+
+The video client's optional remote authentication setting defaults to off. This setting does not restrict the account token held by MicroG. The [separate policy source](experimental/) is excluded from normal builds. Verification covers selected code paths and file integrity. Native code and third-party dependencies remain part of the trust boundary.
+
+Try playback signed out. Use a separate Google account to isolate your main account. Keep two-step verification and Play Protect on. Do not grant MicroG permission to install packages. Review its Privacy settings before signing in. Turn off automatic trust and account visibility if compatible with your setup. Avoid sharing logs, which may contain account names.
 
 ## Local data
 

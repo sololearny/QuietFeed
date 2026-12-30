@@ -1,5 +1,3 @@
-![QuietFeed — Android video feed with a regular player](docs/hero.svg)
-
 <p align="center">
   <strong>English</strong> · <a href="README.ru.md">Русский</a> &nbsp; / &nbsp;
   <a href="#phone">Phone preset</a> · <a href="#build">Build locally</a> · <a href="SECURITY.md">Security</a>
@@ -16,7 +14,7 @@ Keep the familiar Android YouTube interface and browse videos without Shorts she
 | A different stock release | The builder stops before patching. Check for support before changing anything. |
 
 > [!IMPORTANT]
-> Experimental. The split APK build passed locally. Device playback, Google sign-in and preset import still need real-device testing. The regular build uses upstream MicroG. **Google access is not limited to YouTube.** Read the [security notes](SECURITY.md) before signing in.
+> Morphe MicroG handles Google sign-in. Read [how it uses your account](SECURITY.md#google-sign-in) before signing in.
 
 <a id="phone"></a>
 ## Already using Morphe?
@@ -85,7 +83,7 @@ Dependencies of the selected patches may change playback and add settings. YouTu
 
 ## Development
 
-Run `python3 -m unittest discover -s tests -v` with a JDK on PATH. The tests use synthetic inputs and do not require a Google account. The separate [MicroG policy experiment](experimental/) is for source review only.
+Run `python3 -m unittest discover -s tests -v` with a JDK on PATH. The tests use synthetic inputs and do not require a Google account. The separate [MicroG policy source](experimental/) is for source review only.
 
 Built with [APKEditor 1.4.9](https://github.com/REAndroid/APKEditor/releases/tag/V1.4.9), [Morphe Desktop 2.9.0](https://github.com/MorpheApp/morphe-desktop/releases/tag/v2.9.0), [Morphe Patches 2.9.0-dev.7](https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7) and [Morphe MicroG 8.0.2](https://github.com/MorpheApp/morphe-microg/releases/tag/8.0.2).
 
