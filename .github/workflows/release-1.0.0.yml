@@ -12,21 +12,22 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Fetch and verify the signed Android helper and preset
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Check out the exact release commit
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Verify the signed Android helper and preset
+        shell: bash
         run: |
-          set -eu
-          mkdir downloads
-          for path in downloads/QuietFeed-1.0.0.apk quietfeed.json downloads/SHA256SUMS downloads/Release.md; do
-            gh api "repos/$GITHUB_REPOSITORY/contents/$path?ref=$GITHUB_SHA" -H 'Accept: application/vnd.github.raw+json' > "$path"
-          done
+          set -euo pipefail
+          test -s downloads/Release.md
           sha256sum -c downloads/SHA256SUMS
           echo "0a8283ce720d26ed75c534d2f9d96c6a24fd8a9da87486ec89f56f4e6c6a9ee2  downloads/QuietFeed-1.0.0.apk" | sha256sum -c -
-          cmp quietfeed.json <(unzip -p downloads/QuietFeed-1.0.0.apk assets/quietfeed.json)
+          unzip -p downloads/QuietFeed-1.0.0.apk assets/quietfeed.json | cmp quietfeed.json -
+          sed 's|  downloads/|  |' downloads/SHA256SUMS > SHA256SUMS
       - name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v1.0.0 downloads/QuietFeed-1.0.0.apk quietfeed.json downloads/SHA256SUMS \
+          gh release create v1.0.0 downloads/QuietFeed-1.0.0.apk quietfeed.json SHA256SUMS \
             -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "QuietFeed 1.0.0 · Android" --notes-file downloads/Release.md
